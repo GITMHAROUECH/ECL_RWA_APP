@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  ecl-app:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./results:/app/results
+    environment:
+      - PYTHONPATH=/app
+    restart: unless-stopped
+    
+  # Service PostgreSQL pour évolution future
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: ecl_ifrs9
+      POSTGRES_USER: ecl_user
+      POSTGRES_PASSWORD: ecl_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
